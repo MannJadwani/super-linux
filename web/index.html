@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101416">
+<title>super-linux</title>
+<script>
+window.startup = Promise.all([
+  import('./kernel.js').then(module => module.boot()),
+  import('./opfs.js').then(module => module.loadOsState())
+])
+</script>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<link rel="modulepreload" href="./kernel.js">
+<link rel="modulepreload" href="./opfs.js">
+<link rel="modulepreload" href="./demo_repo.js">
+<script type="module" src="./app.js"></script>
+</head>
+<body hidden>
+<header>
+  <h1><b>SL</b>super-linux</h1>
+  <select id="mode" aria-label="Kernel"><option value="local">Browser WASM (OPFS)</option><option value="native">Native superd</option></select>
+  <div class="metrics">
+    <span>WASM <strong id="size">—</strong></span><span>Boot <strong id="boot">—</strong></span>
+    <span id="cache">Cache pending</span><span id="storage">Storage —</span>
+    <span>Epoch <strong id="epoch">—</strong></span><span>Files <strong id="files">—</strong></span>
+    <span>Workspaces <strong id="active">—</strong></span>
+  </div>
+</header>
+<main>
+  <aside>
+    <h2>Explorer <small id="count"></small></h2>
+    <input id="search" type="search" placeholder="Search code" aria-label="Search code" autocomplete="off">
+    <nav id="tree"></nav>
+    <h2>Symbols <small id="symbolCount"></small></h2>
+    <nav id="symbols"></nav>
+  </aside>
+  <section id="desk">
+    <div class="tab"><strong id="path">Browser files</strong><small id="line"></small><button id="save" disabled>Save</button></div>
+    <div id="editor">
+      <pre id="gutter"></pre><div id="source"><pre id="highlight" aria-hidden="true"></pre><textarea id="code" wrap="off" spellcheck="false" aria-label="Source code" autocomplete="off"></textarea></div>
+    </div>
+    <h2>Terminal <small>Micro-shell</small><button id="clear">Clear</button></h2>
+    <div id="output" role="log"></div>
+    <form id="shell"><label for="command">super-linux $</label><input id="command" autocomplete="off" spellcheck="false" aria-label="Shell command"></form>
+  </section>
+  <article>
+    <h2>Parallel swarm <small id="phase" role="status">Starting</small></h2>
+    <div class="block">
+      <div class="row"><label>Agents</label><div id="choices"><button>50</button><button aria-pressed="true">200</button><button>500</button></div></div>
+      <button id="run" class="primary" disabled>▶ &nbsp; Run parallel swarm benchmark</button>
+      <div class="row caption"><span>Browser WASM</span><span>No API key required</span></div>
+      <div id="grid" aria-label="Agent activity"></div>
+      <dl id="counters">
+        <dt class="spawned">Spawned</dt><dd id="spawned">0</dd>
+        <dt class="searching">Searching</dt><dd id="searching">0</dd>
+        <dt class="editing">Editing</dt><dd id="editing">0</dd>
+        <dt class="committed">Committed</dt><dd id="committed">0</dd>
+        <dt class="ready">Auto-merged</dt><dd id="merged">0</dd>
+        <dt class="conflict">Conflicts</dt><dd id="conflicts">0</dd>
+      </dl>
+      <dl id="timing">
+        <dt>Spawn</dt><dd id="spawn">—</dd>
+        <dt>Search + AST</dt><dd id="work">—</dd>
+        <dt>Commit</dt><dd id="commit">—</dd>
+        <dt>Total</dt><dd id="total">—</dd>
+      </dl>
+    </div>
+    <details id="native"><summary>Native superd</summary>
+      <div class="block">
+        <label>Bridge URL<input form="settings" name="bridge" type="url" placeholder="Same origin"></label>
+        <label>Host repository<input form="settings" name="repo" placeholder="/path/to/repo"></label>
+        <button id="connect">Connect</button>
+        <pre id="telemetry">Disconnected</pre>
+      </div>
+    </details>
+    <details id="live"><summary>Live LLM swarm</summary>
+      <form id="settings" class="block">
+        <label>Provider<select name="provider"><option>OpenAI compatible</option><option>OpenAI</option><option>OpenRouter</option></select></label>
+        <label>Base URL<input name="baseUrl" type="url" required></label>
+        <label>Model<input name="model" placeholder="Model ID"></label>
+        <label>API key · stored locally in plain text<input type="password" name="apiKey" autocomplete="off"></label>
+        <label>Max concurrency<input type="number" name="concurrency" min="1" max="500" required></label>
+        <label>Task<textarea name="task" rows="2" required></textarea></label>
+        <button>Save settings</button>
+        <button id="launch" type="button" class="primary">Run live swarm</button>
+        <p id="estimate"></p>
+      </form>
+    </details>
+    <details open><summary>Browser storage</summary>
+      <div class="block"><div class="row"><button id="export">Export snapshot</button><button id="import">Import snapshot</button></div>
+      <input type="file" id="image" accept=".json" hidden>
+      <div class="row"><select aria-label="Theme" id="theme"><option>Obsidian</option><option>Graphite</option></select><button id="reset">Reset OS</button></div></div>
+    </details>
+  </article>
+</main>
+<footer><span id="notice" role="status">Loading kernel…</span><span id="cursor"></span></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[package]
+name = "super-index"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ignore = "0.4"
+notify = "8"
+regex = "1"
+regex-syntax = "0.8"
+serde = { version = "1", features = ["derive"] }
+tree-sitter = "0.25"
+tree-sitter-python = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-typescript = "0.23"
+
+[dev-dependencies]
+serde_json = "1"

@@ -1,0 +1,10 @@
+# Rust build artifacts
+/superd/target/
+
+# Nix build symlinks & VM images
+/result
+/result-*
+*.img
+*.qcow2
+*.iso
+.superd/
